@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opel — Guide Gamme Formation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --opel-yellow: #FFD100;
+    --opel-black: #0A0A0A;
+    --opel-dark: #1A1A1A;
+    --opel-gray: #F5F5F5;
+    --opel-mid: #E0E0E0;
+    --opel-text: #2C2C2C;
+    --opel-muted: #6B6B6B;
+    --opel-white: #FFFFFF;
+    --radius: 4px;
+    --radius-lg: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--opel-white);
+    color: var(--opel-text);
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--opel-black);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 60px;
+    border-bottom: 3px solid var(--opel-yellow);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .nav-logo svg { width: 36px; height: 36px; }
+  .nav-logo span {
+    color: var(--opel-white);
+    font-size: 15px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav-links a {
+    color: #AAA; text-decoration: none; font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border-radius: var(--radius);
+    transition: all 0.2s;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .nav-links a:hover { color: var(--opel-yellow); background: rgba(255,209,0,0.08); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--opel-black);
+    padding: 80px 2rem 72px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 2px;
+    background: var(--opel-yellow);
+    opacity: 0.4;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--opel-yellow);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700; color: var(--opel-white);
+    line-height: 1.15; margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 span { color: var(--opel-yellow); }
+  .hero p {
+    font-size: 16px; color: #999; max-width: 520px; margin: 0 auto 40px;
+  }
+  .hero-cards {
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    margin-top: 48px;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg); padding: 20px 28px;
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+    min-width: 160px;
+  }
+  .hero-card:hover {
+    background: rgba(255,209,0,0.1);
+    border-color: var(--opel-yellow);
+    transform: translateY(-2px);
+  }
+  .hero-card .model-name {
+    color: var(--opel-white); font-size: 18px; font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .hero-card .model-sub {
+    color: #777; font-size: 12px; margin-top: 4px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .hero-card .model-price {
+    color: var(--opel-yellow); font-size: 13px; font-weight: 600;
+    margin-top: 10px;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    background: var(--opel-black);
+    padding: 48px 2rem 0;
+    border-top: 4px solid var(--opel-yellow);
+  }
+  .section-header .breadcrumb {
+    font-size: 11px; color: var(--opel-yellow); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px;
+  }
+  .section-header h2 {
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+    color: var(--opel-white); letter-spacing: -0.02em;
+  }
+  .section-header .tagline {
+    font-size: 14px; color: #888; margin-top: 8px; padding-bottom: 32px;
+  }
+
+  /* ─── TABS ─── */
+  .tab-bar {
+    background: var(--opel-dark);
+    display: flex; gap: 0; overflow-x: auto;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 2rem;
+  }
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    color: #888; font-size: 13px; font-weight: 500;
+    padding: 14px 20px; white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s; text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .tab-btn.active { color: var(--opel-yellow); border-bottom-color: var(--opel-yellow); }
+  .tab-btn:hover { color: var(--opel-white); }
+
+  /* ─── CONTENT AREA ─── */
+  .tab-content { display: none; padding: 40px 2rem 60px; }
+  .tab-content.active { display: block; }
+
+  /* ─── FINITION CARDS (accordion) ─── */
+  .finition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px; margin-bottom: 24px;
+  }
+  .finition-badge {
+    background: var(--opel-black); color: var(--opel-yellow);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 2px;
+    display: inline-block; margin-bottom: 12px;
+  }
+  .fin-card {
+    border: 1px solid var(--opel-mid);
+    border-radius: var(--radius-lg); overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .fin-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .fin-header {
+    background: var(--opel-black); padding: 20px 20px 16px;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .fin-header h3 { color: var(--opel-white); font-size: 18px; font-weight: 700; }
+  .fin-header .price {
+    color: var(--opel-yellow); font-size: 15px; font-weight: 600;
+    white-space: nowrap; margin-left: 12px;
+  }
+  .fin-toggle {
+    background: none; border: none; cursor: pointer;
+    color: #888; font-size: 20px; line-height: 1;
+    transition: transform 0.3s; flex-shrink: 0;
+  }
+  .fin-toggle.open { transform: rotate(45deg); color: var(--opel-yellow); }
+  .fin-body {
+    padding: 0 20px;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .fin-body.open { max-height: 3000px; padding: 20px; }
+
+  .eq-section { margin-bottom: 16px; }
+  .eq-section h4 {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--opel-muted);
+    margin-bottom: 8px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--opel-mid);
+  }
+  .eq-list { list-style: none; }
+  .eq-list li {
+    font-size: 13px; color: var(--opel-text); padding: 4px 0;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .eq-list li::before {
+    content: '—'; color: var(--opel-yellow); font-weight: 700;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* ─── DATA TABLE ─── */
+  .data-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    margin-bottom: 32px;
+  }
+  .data-table th {
+    background: var(--opel-black); color: var(--opel-yellow);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 10px 14px; text-align: left;
+  }
+  .data-table td {
+    padding: 9px 14px; border-bottom: 1px solid var(--opel-mid);
+    color: var(--opel-text);
+  }
+  .data-table td:first-child { color: var(--opel-muted); font-weight: 500; }
+  .data-table tr:hover td { background: #FAFAFA; }
+  .data-table .highlight td { background: rgba(255,209,0,0.06); }
+
+  /* ─── MOTORISATIONS ─── */
+  .moto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px; margin-bottom: 24px;
+  }
+  .moto-card {
+    border: 1px solid var(--opel-mid); border-radius: var(--radius-lg);
+    padding: 18px; position: relative; overflow: hidden;
+  }
+  .moto-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .moto-card.essence::before { background: #E63946; }
+  .moto-card.hybrid::before { background: #2D9A7C; }
+  .moto-card.electric::before { background: #2196F3; }
+  .moto-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .moto-card.essence .moto-label { color: #E63946; }
+  .moto-card.hybrid .moto-label { color: #2D9A7C; }
+  .moto-card.electric .moto-label { color: #2196F3; }
+  .moto-name { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+  .moto-specs { list-style: none; }
+  .moto-specs li {
+    display: flex; justify-content: space-between;
+    font-size: 12px; padding: 4px 0; border-bottom: 1px solid #F0F0F0;
+  }
+  .moto-specs li:last-child { border-bottom: none; }
+  .moto-specs .spec-label { color: var(--opel-muted); }
+  .moto-specs .spec-val { font-weight: 600; color: var(--opel-text); }
+  .moto-tarifs {
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--opel-mid);
+  }
+  .moto-tarifs .t-row {
+    display: flex; justify-content: space-between;
+    font-size: 11px; padding: 3px 0; color: var(--opel-muted);
+  }
+  .moto-tarifs .t-row strong { color: var(--opel-text); font-weight: 600; }
+
+  /* ─── DIMENSIONS ─── */
+  .dim-card {
+    background: var(--opel-gray); border-radius: var(--radius-lg);
+    padding: 24px; margin-bottom: 16px;
+  }
+  .dim-card h4 {
+    font-size: 13px; font-weight: 700; margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--opel-black);
+  }
+  .dim-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .dim-item {
+    background: var(--opel-white); border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .dim-item .dim-val {
+    font-size: 20px; font-weight: 700; color: var(--opel-black);
+  }
+  .dim-item .dim-label {
+    font-size: 11px; color: var(--opel-muted); margin-top: 2px;
+  }
+
+  /* ─── SECTION DIVIDER ─── */
+  .section-divider {
+    height: 1px; background: var(--opel-mid); margin: 32px 0;
+  }
+
+  .section-subtitle {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--opel-yellow);
+    background: var(--opel-black); display: inline-block;
+    padding: 4px 10px; border-radius: 2px; margin-bottom: 16px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--opel-black); color: #555;
+    text-align: center; padding: 24px;
+    font-size: 12px; border-top: 3px solid var(--opel-yellow);
+  }
+  footer span { color: var(--opel-yellow); }
+
+  /* ─── SCROLL SMOOTH ─── */
+  html { scroll-behavior: smooth; }
+
+  /* ─── BADGES ─── */
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.08em; padding: 3px 8px; border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .badge-green { background: #E6F5EE; color: #1B6B3A; }
+  .badge-blue { background: #E3EEF9; color: #1A4A7A; }
+  .badge-red { background: #FDE8E8; color: #8B1A1A; }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-cards { flex-direction: column; align-items: center; }
+    .hero-card { width: 100%; max-width: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="150" cy="150" r="140" fill="none" stroke="#FFD100" stroke-width="13"/>
+      <path d="M 80 185 C 80 140, 110 95, 150 95 C 175 95, 195 108, 207 128 L 178 145 C 171 133, 161 125, 150 125 C 128 125, 112 152, 112 178 L 112 185 L 175 185 L 175 162 L 140 162 L 140 145 L 207 145 L 207 213 L 80 213 Z" fill="#FFD100"/>
+    </svg>
+    <span>Formation Gamme</span>
+  </div>
+  <div class="nav-links">
+    <a href="#astra">Astra</a>
+    <a href="#corsa">Corsa</a>
+    <a href="#frontera">Frontera</a>
+    <a href="#grandland">Grandland</a>
+    <a href="#mokka">Mokka</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="hero">
+  <div class="hero-eyebrow">Opel France · Tarifs au 1er juillet 2026</div>
+  <h1>Connaître la gamme<br><span>sur le bout des doigts</span></h1>
+  <p>Finitions, équipements, motorisations, dimensions et tarifs — tout ce qu'il faut maîtriser avant d'accueillir un client.</p>
+  <div class="hero-cards">
+    <a href="#astra" class="hero-card">
+      <div class="model-name">ASTRA</div>
+      <div class="model-sub">Berline & Sports Tourer</div>
+      <div class="model-price">À partir de 32 890 €</div>
+    </a>
+    <a href="#corsa" class="hero-card">
+      <div class="model-name">CORSA</div>
+      <div class="model-sub">Citadine polyvalente</div>
+      <div class="model-price">À partir de 21 290 €</div>
+    </a>
+    <a href="#frontera" class="hero-card">
+      <div class="model-name">FRONTERA</div>
+      <div class="model-sub">SUV Hybride & Electric</div>
+      <div class="model-price">À partir de 26 990 €</div>
+    </a>
+    <a href="#grandland" class="hero-card">
+      <div class="model-name">GRANDLAND</div>
+      <div class="model-sub">SUV Hybrid, PHEV & Electric</div>
+      <div class="model-price">À partir de 38 990 €</div>
+    </a>
+    <a href="#mokka" class="hero-card">
+      <div class="model-name">MOKKA</div>
+      <div class="model-sub">SUV citadin & GSE</div>
+      <div class="model-price">À partir de 26 790 €</div>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     ASTRA
+══════════════════════════════════════════════════════════ -->
+<div id="astra">
+<div class="section-header">
+  <div class="breadcrumb">Modèle 01</div>
+  <h2>Opel Astra</h2>
+  <p class="tagline">Berline compacte & Sports Tourer — Hybrid · PHEV · Electric</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('astra','finitions')">Finitions & Équipements</button>
+  <button class="tab-btn" onclick="showTab('astra','motorisations')">Motorisations & Tarifs</button>
+  <button class="tab-btn" onclick="showTab('astra','dimensions')">Dimensions & Coffre</button>
+</div>
+
+<!-- ASTRA — FINITIONS -->
+<div id="astra-finitions" class="tab-content active">
+  <div class="finition-grid">
+
+    <!-- EDITION -->
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">1ère finition</div>
+          <h3>Edition</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 32 890 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>Confort</h4>
+          <ul class="eq-list">
+            <li>Sièges Intelli-Seat ergonomiques (tissu Noir/Gris, réglage manuel 6 directions)</li>
+            <li>Climatisation automatique mono-zone</li>
+            <li>Démarrage sans clé avec bouton START</li>
+            <li>Banquette arrière 40/60</li>
+            <li>Détecteur de pluie</li>
+            <li>Filtre à pollen, odeurs et particules fines</li>
+            <li>Palettes au volant & sélecteur de mode conduite</li>
+            <li>Pare-brise feuilleté acoustique</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design</h4>
+          <ul class="eq-list">
+            <li>Jantes alliage 16" Admiral Argent (BEV : 18" Rekord)</li>
+            <li>Calandre avant avec Vizor illuminé & logo Edge Light</li>
+            <li>Ligne de vitrage inférieure Noir — Coques rétroviseurs Noir</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Multimédia</h4>
+          <ul class="eq-list">
+            <li>Pure Panel : écran instrumentation 10" + écran tactile 10"</li>
+            <li>Apple CarPlay / Android Auto sans fil</li>
+            <li>Module OpelConnect + e-Call</li>
+            <li>6 haut-parleurs — Radio FM/AM/DAB+</li>
+            <li>Bluetooth — 1 USB-C data + 1 USB chargeur</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Sécurité</h4>
+          <ul class="eq-list">
+            <li>Pack Drive Assist : ACC Stop&Go, avertisseur de voie, freinage d'urgence radar</li>
+            <li>Reconnaissance panneaux améliorée, caméra anti-somnolence</li>
+            <li>Aide au stationnement avant & arrière</li>
+            <li>Phares Eco-LED slim design</li>
+            <li>6 airbags — ESP — ISOFIX — frein de parking électrique</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Spécifique Sports Tourer</h4>
+          <ul class="eq-list">
+            <li>Banquette 40/20/40 — plage arrière escamotable</li>
+            <li>Plancher de coffre 2 positions FlexLoad</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- GS -->
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">2ème finition</div>
+          <h3>GS</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 35 690 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à Edition</h4>
+          <ul class="eq-list">
+            <li>Siège conducteur AGR certifié — réglage 10 voies, coussin longueur, lombaire électrique</li>
+            <li>Siège passager réglable 6 directions + accoudoirs centraux porte-gobelets</li>
+            <li>Entrée & démarrage sans clé</li>
+            <li>Climatisation automatique bi-zone</li>
+            <li>Rétroviseurs ext. rabattables électriquement + éclairage accueil + mémorisation</li>
+            <li>Pare-brise & vitres latérales feuilletés acoustiques</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design GS</h4>
+          <ul class="eq-list">
+            <li>Jantes alliage 17" Kadett Diamanté (BEV : 18" Rekord)</li>
+            <li>Pare-choc avant sportif — Ligne vitrage Noir — Vitres arrière surteintées</li>
+            <li>Ciel de toit Noir — Toit Noir Karbon</li>
+            <li>Éclairage d'ambiance 8 couleurs à l'avant</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Multimédia GS</h4>
+          <ul class="eq-list">
+            <li>Pure Panel Pro : dalle en verre intégrale, écrans 10"+10"</li>
+            <li>1 USB-C data + 2 USB chargeurs</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Sécurité GS</h4>
+          <ul class="eq-list">
+            <li>Caméra de recul panoramique 180°</li>
+            <li>ST : banquette rabattable depuis le coffre</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ULTIMATE -->
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">Finition sommitale</div>
+          <h3>Ultimate</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 37 790 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à GS</h4>
+          <ul class="eq-list">
+            <li>Pure Panel avec navigation connectée & affichage tête haute étendu (eHUD)</li>
+            <li>Recharge smartphone par induction</li>
+            <li>Pare-brise chauffant</li>
+            <li>Vitrage latéral feuilleté isolant acoustique</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design Ultimate</h4>
+          <ul class="eq-list">
+            <li>Jantes alliage 18" Pentagon Noir (BEV : 18" Rekord)</li>
+            <li>Logo "Opel" & lettrage "Astra" Noir — Pédalier sport aluminium</li>
+            <li>Ciel de toit Noir — Toit Noir Karbon — Éclairage ambiance 8 couleurs</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Sécurité Ultimate</h4>
+          <ul class="eq-list">
+            <li>Phares Intelli-Lux Pixel LED : feux jour LED, réglage dynamique, éclairage virage</li>
+            <li>Intelli Drive 1.0 : angle mort, changement voie longue portée, trafic arrière transversal</li>
+            <li>Maintien position dans la voie (conduite semi-autonome)</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Spécifique Sports Tourer Ultimate</h4>
+          <ul class="eq-list">
+            <li>Hayon motorisé & barres de toit</li>
+            <li>Plancher de coffre FlexLoad 2 positions (hors Electric)</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Finition Business (VP)</h4>
+          <ul class="eq-list">
+            <li>Peinture Blanc Arktis offerte — vitres arrière surteintées</li>
+            <li>Rétroviseur intérieur électrochrome sans cadre</li>
+            <li>Accoudoir central (Diesel & Hybride)</li>
+            <li>Vitrage latéral feuilleté acoustique</li>
+            <li>Navigation connectée Pure Panel Pro + commande vocale + chargeur sans fil</li>
+            <li>Caméra de recul 180° — accès sans clé — kit anti-crevaison</li>
+            <li>ST : rails de toit Noir + pompe à chaleur (Electric)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /finition-grid -->
+</div><!-- /astra-finitions -->
+
+<!-- ASTRA — MOTORISATIONS -->
+<div id="astra-motorisations" class="tab-content">
+
+  <div class="section-subtitle">Astra Berline</div>
+  <div class="moto-grid">
+    <div class="moto-card hybrid">
+      <div class="moto-label">Hybrid</div>
+      <div class="moto-name">1.2 Turbo Hybrid 145ch e-DCT6</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">Auto e-DCT6</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">7</span></li>
+        <li><span class="spec-label">CO₂ mixte</span><span class="spec-val">106–112 g/km</span></li>
+        <li><span class="spec-label">0–100 km/h</span><span class="spec-val">9 s</span></li>
+        <li><span class="spec-label">Vmax</span><span class="spec-val">210 km/h</span></li>
+        <li><span class="spec-label">Conso mixte</span><span class="spec-val">4,7–5,0 l/100</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>32 890 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>35 690 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>37 790 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card essence">
+      <div class="moto-label">Diesel</div>
+      <div class="moto-name">1.5 Diesel 130ch BVA8</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">Auto BVA8</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">7</span></li>
+        <li><span class="spec-label">CO₂ mixte</span><span class="spec-val">127–132 g/km</span></li>
+        <li><span class="spec-label">0–100 km/h</span><span class="spec-val">10,6 s</span></li>
+        <li><span class="spec-label">Vmax</span><span class="spec-val">209 km/h</span></li>
+        <li><span class="spec-label">Conso mixte</span><span class="spec-val">4,8–5,0 l/100</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>33 790 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>36 590 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>38 690 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card hybrid">
+      <div class="moto-label">Hybride Rechargeable</div>
+      <div class="moto-name">Hybride Rechargeable 195ch e-DCT7</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">Auto e-DCT7</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">8</span></li>
+        <li><span class="spec-label">CO₂ mixte</span><span class="spec-val">48–51 g/km</span></li>
+        <li><span class="spec-label">Autonomie élec.</span><span class="spec-val">82–84 km</span></li>
+        <li><span class="spec-label">Conso élec.</span><span class="spec-val">20,5–20,8 kWh/100</span></li>
+        <li><span class="spec-label">0–100 km/h</span><span class="spec-val">7,5 s</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>38 990 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>40 990 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>43 090 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card electric">
+      <div class="moto-label">Electric</div>
+      <div class="moto-name">Moteur Électrique 156ch BVA1</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">4</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">0 g/km</span></li>
+        <li><span class="spec-label">Autonomie WLTP</span><span class="spec-val">444–454 km</span></li>
+        <li><span class="spec-label">Batterie nette</span><span class="spec-val">55,4 kWh</span></li>
+        <li><span class="spec-label">Charge embarqué</span><span class="spec-val">11 kW (V2L)</span></li>
+        <li><span class="spec-label">0–100 km/h</span><span class="spec-val">9,2 s</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>40 790 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>43 590 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>45 690 €</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-subtitle" style="margin-top:32px;">Astra Sports Tourer (+1 200 € environ)</div>
+  <table class="data-table">
+    <thead><tr><th>Motorisation</th><th>Edition</th><th>GS</th><th>Ultimate</th><th>CO₂</th></tr></thead>
+    <tbody>
+      <tr><td>Hybrid 145ch e-DCT6</td><td>34 090 €</td><td>36 890 €</td><td>39 290 €</td><td>108–114 g</td></tr>
+      <tr><td>Diesel 130ch BVA8</td><td>34 990 €</td><td>37 790 €</td><td>40 190 €</td><td>129–133 g</td></tr>
+      <tr><td>PHEV 195ch e-DCT7</td><td>40 190 €</td><td>42 190 €</td><td>44 590 €</td><td>50–53 g</td></tr>
+      <tr><td>Electric 156ch</td><td>41 890 €</td><td>44 690 €</td><td>47 090 €</td><td>0 g</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:12px;color:#888;margin-top:8px;">⚠ Les prix incluent le coût batterie : Hybrid +3 000 € · PHEV +12 000 € · Electric +17 400 €</p>
+</div>
+
+<!-- ASTRA — DIMENSIONS -->
+<div id="astra-dimensions" class="tab-content">
+
+  <div class="section-subtitle">Berline</div>
+  <div class="dim-card">
+    <h4>Dimensions (toutes motorisations)</h4>
+    <div class="dim-grid">
+      <div class="dim-item"><div class="dim-val">4 374 mm</div><div class="dim-label">Longueur</div></div>
+      <div class="dim-item"><div class="dim-val">1 860 mm</div><div class="dim-label">Largeur (rétros rabattus)</div></div>
+      <div class="dim-item"><div class="dim-val">2 675 mm</div><div class="dim-label">Empattement</div></div>
+      <div class="dim-item"><div class="dim-val">1 441–1 488 mm</div><div class="dim-label">Hauteur à vide</div></div>
+      <div class="dim-item"><div class="dim-val">422 L</div><div class="dim-label">Coffre (banquette en place)</div></div>
+      <div class="dim-item"><div class="dim-val">1 339 L</div><div class="dim-label">Coffre (banquette repliée)</div></div>
+      <div class="dim-item"><div class="dim-val">5</div><div class="dim-label">Nombre de places</div></div>
+      <div class="dim-item"><div class="dim-val">10,51 m</div><div class="dim-label">Diamètre de braquage</div></div>
+    </div>
+  </div>
+
+  <div class="section-subtitle">Sports Tourer</div>
+  <div class="dim-card">
+    <h4>Dimensions</h4>
+    <div class="dim-grid">
+      <div class="dim-item"><div class="dim-val">4 642 mm</div><div class="dim-label">Longueur</div></div>
+      <div class="dim-item"><div class="dim-val">1 860 mm</div><div class="dim-label">Largeur (rétros rabattus)</div></div>
+      <div class="dim-item"><div class="dim-val">2 732 mm</div><div class="dim-label">Empattement</div></div>
+      <div class="dim-item"><div class="dim-val">1 443–1 499 mm</div><div class="dim-label">Hauteur à vide</div></div>
+      <div class="dim-item"><div class="dim-val">597 L</div><div class="dim-label">Coffre Hybrid (banquette en place)</div></div>
+      <div class="dim-item"><div class="dim-val">1 634 L</div><div class="dim-label">Coffre Hybrid (banquette repliée)</div></div>
+      <div class="dim-item"><div class="dim-val">516 L</div><div class="dim-label">Coffre PHEV / Electric</div></div>
+      <div class="dim-item"><div class="dim-val">10,7 m</div><div class="dim-label">Diamètre de braquage</div></div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Motorisation</th><th>Poids en ordre de marche</th><th>Remorquable (freiné 12%)</th></tr></thead>
+    <tbody>
+      <tr><td>Hybrid 145ch (Berline)</td><td>1 457 kg</td><td>1 150 kg</td></tr>
+      <tr><td>Diesel 130ch (Berline)</td><td>1 441 kg</td><td>1 550 kg</td></tr>
+      <tr><td>PHEV 195ch (Berline)</td><td>1 683 kg</td><td>1 380 kg</td></tr>
+      <tr><td>Electric 156ch (Berline)</td><td>1 733 kg</td><td>—</td></tr>
+      <tr><td>Hybrid 145ch (ST)</td><td>1 505 kg</td><td>—</td></tr>
+      <tr><td>Diesel 130ch (ST)</td><td>1 486 kg</td><td>1 500 kg</td></tr>
+    </tbody>
+  </table>
+</div>
+</div><!-- /astra -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CORSA
+══════════════════════════════════════════════════════════ -->
+<div id="corsa">
+<div class="section-header" style="margin-top:2px;">
+  <div class="breadcrumb">Modèle 02</div>
+  <h2>Opel Corsa</h2>
+  <p class="tagline">Citadine — Essence · Hybrid · Electric</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('corsa','finitions')">Finitions & Équipements</button>
+  <button class="tab-btn" onclick="showTab('corsa','motorisations')">Motorisations & Tarifs</button>
+  <button class="tab-btn" onclick="showTab('corsa','dimensions')">Dimensions & Coffre</button>
+</div>
+
+<!-- CORSA — FINITIONS -->
+<div id="corsa-finitions" class="tab-content active">
+  <div class="finition-grid">
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">1ère finition</div>
+          <h3>Edition</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 21 290 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>Confort</h4>
+          <ul class="eq-list">
+            <li>Climatisation manuelle (Electric : auto mono-zone)</li>
+            <li>Sellerie tissu Malwa Noir — réglage conducteur 6 dir. / passager 4 dir.</li>
+            <li>Vitres AV + AR électriques anti-pincement</li>
+            <li>Frein de parking mécanique (BVM & Hybrid) / électrique (Essence BVA + Electric)</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design</h4>
+          <ul class="eq-list">
+            <li>Jantes acier 16" enjoliveurs Argent (Electric : alliage 16" Diamanté)</li>
+            <li>Calandre OPEL VIZOR — signature LED aile</li>
+            <li>Ligne de vitrage Noir — Spoiler arrière</li>
+            <li>Ciel de pavillon Gris</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Multimédia</h4>
+          <ul class="eq-list">
+            <li>Écran tactile 10" Apple CarPlay / Android Auto sans fil</li>
+            <li>Instrumentation analogique écran 3,5" (Electric : numérique 7")</li>
+            <li>4 haut-parleurs — FM/AM/DAB+ — Bluetooth — 1 USB-C</li>
+            <li>Module Opel Connect</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Sécurité</h4>
+          <ul class="eq-list">
+            <li>Pack Visibilité LED : phares avant Eco Full LED, phares arrière halogènes</li>
+            <li>Aide au stationnement arrière</li>
+            <li>Pack sécurité avancé : maintien voie, freinage urgence, anti-somnolence, régulateur vitesse</li>
+            <li>ESP — ABS — 6 airbags — ISOFIX</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">Finition pro</div>
+          <h3>Business</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 22 290 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à Edition</h4>
+          <ul class="eq-list">
+            <li>Peinture Blanc Arktis offerte</li>
+            <li>Caméra de recul analogique 130° panoramique & aide stationnement avant</li>
+            <li>Alerte d'angle mort</li>
+            <li>Rétroviseurs rabattables électriquement</li>
+            <li>Combiné d'instrumentation numérique 7"</li>
+            <li>Phares antibrouillard avant LED</li>
+            <li>Kit anti-crevaison</li>
+            <li>Electric : pompe à chaleur</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">2ème finition</div>
+          <h3>GS</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 23 490 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à Edition</h4>
+          <ul class="eq-list">
+            <li>Sièges type sport — Sellerie tissu Banda Noir/Blanc</li>
+            <li>Volant TEP Végan</li>
+            <li>Console centrale avec accoudoir & porte-gobelets</li>
+            <li>Pédalier aluminium (Hybrid & BVA)</li>
+            <li>Jantes alliage 16" Diamanté (Electric : Bi-color Diamanté Noir)</li>
+            <li>Ciel de toit Noir — Décor intérieur Noir/Blanc</li>
+            <li>Caméra de recul analogique 130° panoramique</li>
+            <li>Phares arrière LED — Modes de conduite (Hybrid & BVA)</li>
+            <li>Châssis sport — Frein de parking électrique (sauf BVM)</li>
+            <li>Combiné instrumentation numérique 7"</li>
+            <li>Electric : 2ème clé télécommande</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">Finition sommitale</div>
+          <h3>Ultimate</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 29 090 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à GS</h4>
+          <ul class="eq-list">
+            <li>Phares Intelli-Lux Matrix — Phares antibrouillard avant LED</li>
+            <li>Rétroviseurs électriques rabattables</li>
+            <li>Climatisation automatique</li>
+            <li>Volant chauffant & sièges avant chauffants</li>
+            <li>Accès & démarrage sans clé + clé supplémentaire pliante</li>
+            <li>Peinture bi-ton toit Noir Karbon — Vitres arrière surteintées</li>
+            <li>Écran 10" avec navigation intégrée — Recharge sans fil</li>
+            <li>6 haut-parleurs — Éclairage d'ambiance LED</li>
+            <li>2 ports USB-C arrière (recharge)</li>
+            <li>Alerte d'angle mort latéral — Alarme antivol — Kit anti-crevaison</li>
+            <li>Electric & BVA : ADAS 2.0 — ACC adaptatif — assistant positionnement voie</li>
+            <li>Essence : frein de parking électrique</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CORSA — MOTORISATIONS -->
+<div id="corsa-motorisations" class="tab-content">
+  <div class="moto-grid">
+    <div class="moto-card essence">
+      <div class="moto-label">Essence</div>
+      <div class="moto-name">1.2 Turbo 100ch BVM6</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">Manuelle 6</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">5</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">116–119 g/km</span></li>
+        <li><span class="spec-label">Conso</span><span class="spec-val">5,1–5,3 l/100</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">9,9 s</span></li>
+        <li><span class="spec-label">Vmax</span><span class="spec-val">194 km/h</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>21 290 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>—</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>—</strong></div>
+      </div>
+    </div>
+    <div class="moto-card hybrid">
+      <div class="moto-label">Hybrid</div>
+      <div class="moto-name">1.2 Turbo Hybrid 110ch e-BVA6</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">e-BVA6</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">5</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">102–105 g/km</span></li>
+        <li><span class="spec-label">Conso</span><span class="spec-val">4,5–4,6 l/100</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">9,9 s</span></li>
+        <li><span class="spec-label">Vmax</span><span class="spec-val">190 km/h</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>24 390 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>26 590 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>29 090 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card hybrid">
+      <div class="moto-label">Hybrid</div>
+      <div class="moto-name">1.2 Turbo Hybrid 145ch e-BVA6</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">e-BVA6</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">7</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">103–105 g/km</span></li>
+        <li><span class="spec-label">Conso</span><span class="spec-val">4,6–4,7 l/100</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">7,9 s</span></li>
+        <li><span class="spec-label">Vmax</span><span class="spec-val">210 km/h</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>—</strong></div>
+        <div class="t-row"><span>GS</span><strong>28 090 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>30 590 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card electric">
+      <div class="moto-label">Electric</div>
+      <div class="moto-name">Électrique 136ch — 50 kWh</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">4</span></li>
+        <li><span class="spec-label">Autonomie WLTP</span><span class="spec-val">347–356 km</span></li>
+        <li><span class="spec-label">Batterie nette</span><span class="spec-val">46,3 kWh</span></li>
+        <li><span class="spec-label">Conso élec.</span><span class="spec-val">15,8–16,2 kWh/100</span></li>
+        <li><span class="spec-label">Charge rapide DC</span><span class="spec-val">100 kW — 30 min (20→80%)</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">8,7 s</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>31 990 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>33 890 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>36 290 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card electric">
+      <div class="moto-label">Electric</div>
+      <div class="moto-name">Électrique 156ch — 51 kWh</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">4</span></li>
+        <li><span class="spec-label">Autonomie WLTP</span><span class="spec-val">423–428 km</span></li>
+        <li><span class="spec-label">Batterie nette</span><span class="spec-val">48 kWh</span></li>
+        <li><span class="spec-label">Conso élec.</span><span class="spec-val">14,4 kWh/100</span></li>
+        <li><span class="spec-label">Charge embarquée</span><span class="spec-val">11 kW (option V2L)</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">8,1 s</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>33 790 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>35 690 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>38 090 €</strong></div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:#888;margin-top:8px;">⚠ Batterie incluse dans le prix : Hybrid +3 000 € · Electric 136ch +15 000 € · Electric 156ch +16 200 €</p>
+</div>
+
+<!-- CORSA — DIMENSIONS -->
+<div id="corsa-dimensions" class="tab-content">
+  <div class="dim-card">
+    <h4>Dimensions (toutes motorisations)</h4>
+    <div class="dim-grid">
+      <div class="dim-item"><div class="dim-val">4 061 mm</div><div class="dim-label">Longueur</div></div>
+      <div class="dim-item"><div class="dim-val">1 765 mm</div><div class="dim-label">Largeur (rétros rabattus)</div></div>
+      <div class="dim-item"><div class="dim-val">2 538 mm</div><div class="dim-label">Empattement</div></div>
+      <div class="dim-item"><div class="dim-val">1 435 mm</div><div class="dim-label">Hauteur à vide</div></div>
+      <div class="dim-item"><div class="dim-val">5</div><div class="dim-label">Nombre de places</div></div>
+    </div>
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Motorisation</th><th>Coffre (banquette)</th><th>Coffre (replié)</th><th>Poids ordre de marche</th><th>Remorquable (freiné)</th></tr></thead>
+    <tbody>
+      <tr><td>1.2 Turbo 100ch</td><td>309 L</td><td>1 081 L</td><td>1 180 kg</td><td>1 200 kg</td></tr>
+      <tr><td>Hybrid 110ch</td><td>309 L</td><td>1 081 L</td><td>1 267 kg</td><td>1 200 kg</td></tr>
+      <tr><td>Hybrid 145ch</td><td>309 L</td><td>1 081 L</td><td>1 267 kg</td><td>1 200 kg</td></tr>
+      <tr><td>Electric 136/156ch</td><td>267 L</td><td>1 042 L</td><td>1 544 kg</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+</div><!-- /corsa -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     FRONTERA
+══════════════════════════════════════════════════════════ -->
+<div id="frontera">
+<div class="section-header" style="margin-top:2px;">
+  <div class="breadcrumb">Modèle 03</div>
+  <h2>Nouveau Opel Frontera</h2>
+  <p class="tagline">SUV — Hybrid 110ch · Hybrid 145ch · Electric 113ch (44 kWh & 52 kWh)</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('frontera','finitions')">Finitions & Équipements</button>
+  <button class="tab-btn" onclick="showTab('frontera','motorisations')">Motorisations & Tarifs</button>
+  <button class="tab-btn" onclick="showTab('frontera','dimensions')">Dimensions & Coffre</button>
+</div>
+
+<!-- FRONTERA — FINITIONS -->
+<div id="frontera-finitions" class="tab-content active">
+  <div class="finition-grid">
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">1ère finition</div>
+          <h3>Edition</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 26 990 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>Confort</h4>
+          <ul class="eq-list">
+            <li>Sellerie tissu RIAZ — conducteur 6 voies / passager 4 voies</li>
+            <li>Air conditionné manuel</li>
+            <li>Rangement central flexible à sangles</li>
+            <li>Vitres AV + AR électriques</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design</h4>
+          <ul class="eq-list">
+            <li>OPEL VIZOR — Logo Argent</li>
+            <li>Jantes acier 16" enjoliveurs bi-ton</li>
+            <li>Coques rétroviseurs Noir grainé — Arches de roue Noir grainé</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Multimédia</h4>
+          <ul class="eq-list">
+            <li>Combiné instrumentation numérique 10"</li>
+            <li>Pure Panel 10" avec navigation, Apple CarPlay / Android Auto sans fil</li>
+            <li>Recharge smartphone induction + 6 haut-parleurs + 3 ports USB-C</li>
+            <li>Opel Connect BTA + e-Call / b-Call — Reconnaissance vocale</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Sécurité</h4>
+          <ul class="eq-list">
+            <li>Caméra de recul 130° — aide stationnement arrière</li>
+            <li>Phares avant Eco LED IntelliLED® — frein de parking électrique</li>
+            <li>Pack Drive Assist : maintien voie, freinage urgence, régulateur/limiteur, panneaux</li>
+            <li>6 airbags — ESP — ISOFIX + Top Tether</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">Finition pro</div>
+          <h3>Business</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 27 390 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à Edition</h4>
+          <ul class="eq-list">
+            <li>Peinture métallisée Blanc Arktis gratuite</li>
+            <li>Climatisation automatique (au lieu de manuelle)</li>
+            <li>Kit anti-crevaison de série</li>
+            <li>Station d'accueil Smartphone</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">2ème finition</div>
+          <h3>GS</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 28 990 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à Edition</h4>
+          <ul class="eq-list">
+            <li>Sellerie tissu Intelli-Seat ergonomique avec poches aumônières</li>
+            <li>Climatisation automatique mono-zone 6 aérateurs (4 AV + 2 AR)</li>
+            <li>Accoudoir central avant — Volant TEP</li>
+            <li>Jantes alliage 17" Diamanté</li>
+            <li>Peinture bi-ton toit Noir Karbon + vitres arrière surteintées</li>
+            <li>Logo avant Noir — Éléments carrosserie Noir laqué</li>
+            <li>Sabots protection avant/arrière Argent — Coques rétroviseurs Noir laqué</li>
+            <li>Phares arrière à LED</li>
+            <li>Rétroviseur intérieur électrochromatique Frameless</li>
+            <li>Rétroviseurs extérieurs chauffants & rabattables électriquement</li>
+            <li>Alerte d'angle mort — aide stationnement avant & arrière</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">Finition sommitale</div>
+          <h3>Ultimate</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 29 890 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à GS</h4>
+          <ul class="eq-list">
+            <li>Entrée et démarrage sans clé</li>
+            <li>Volant chauffant + sièges avant chauffants + pare-brise chauffant</li>
+            <li>Kit anti-crevaison</li>
+            <li>Rails de toit</li>
+            <li>Phares antibrouillards à LED</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Option exclusive GS & Ultimate</h4>
+          <ul class="eq-list">
+            <li>Pack 7 Places (+850 €) : 2 sièges rang 3 avec accoudoirs + 1 USB-C (non dispo Electric)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FRONTERA — MOTORISATIONS -->
+<div id="frontera-motorisations" class="tab-content">
+  <div class="moto-grid">
+    <div class="moto-card hybrid">
+      <div class="moto-label">Hybrid</div>
+      <div class="moto-name">1.2 Turbo Hybrid 110ch e-DCT6</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">e-DCT6</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">5</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">118–120 g/km</span></li>
+        <li><span class="spec-label">Conso</span><span class="spec-val">5,2–5,3 l/100</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">10,4 s</span></li>
+        <li><span class="spec-label">Vmax</span><span class="spec-val">179 km/h</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>26 990 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>28 990 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>29 890 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card hybrid">
+      <div class="moto-label">Hybrid</div>
+      <div class="moto-name">1.2 Turbo Hybrid 145ch e-DCT6</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">e-DCT6</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">7</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">118–120 g/km</span></li>
+        <li><span class="spec-label">Conso</span><span class="spec-val">5,2–5,3 l/100</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">8,3 s</span></li>
+        <li><span class="spec-label">Vmax</span><span class="spec-val">194 km/h</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>28 790 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>30 790 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>31 690 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card electric">
+      <div class="moto-label">Electric</div>
+      <div class="moto-name">Électrique 113ch — 44 kWh</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">4</span></li>
+        <li><span class="spec-label">Autonomie WLTP</span><span class="spec-val">309–309 km</span></li>
+        <li><span class="spec-label">Batterie nette</span><span class="spec-val">43,8 kWh</span></li>
+        <li><span class="spec-label">Conso élec.</span><span class="spec-val">18,0–18,3 kWh/100</span></li>
+        <li><span class="spec-label">Charge DC (20→80%)</span><span class="spec-val">100 kW — 2h50 min</span></li>
+        <li><span class="spec-label">Charge 11kW AC</span><span class="spec-val">2h50</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>31 490 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>33 490 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>34 390 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card electric">
+      <div class="moto-label">Electric — Autonomie étendue</div>
+      <div class="moto-name">Électrique 113ch — 52 kWh</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">4</span></li>
+        <li><span class="spec-label">Autonomie WLTP</span><span class="spec-val">386–396 km</span></li>
+        <li><span class="spec-label">Batterie nette</span><span class="spec-val">52,8 kWh</span></li>
+        <li><span class="spec-label">Conso élec.</span><span class="spec-val">16,0–16,6 kWh/100</span></li>
+        <li><span class="spec-label">Charge DC (20→80%)</span><span class="spec-val">100 kW — 3h25 min</span></li>
+        <li><span class="spec-label">Charge 11kW AC</span><span class="spec-val">3h25</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>33 490 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>35 490 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>36 390 €</strong></div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:#888;margin-top:8px;">⚠ Batterie incluse : Hybrid +3 000 € · Electric 44 kWh +13 300 € · Electric 52 kWh +16 200 €</p>
+</div>
+
+<!-- FRONTERA — DIMENSIONS -->
+<div id="frontera-dimensions" class="tab-content">
+  <div class="dim-card">
+    <h4>Dimensions (toutes motorisations)</h4>
+    <div class="dim-grid">
+      <div class="dim-item"><div class="dim-val">4 385 mm</div><div class="dim-label">Longueur</div></div>
+      <div class="dim-item"><div class="dim-val">1 795 mm</div><div class="dim-label">Largeur (rétros rabattus)</div></div>
+      <div class="dim-item"><div class="dim-val">2 670 mm</div><div class="dim-label">Empattement</div></div>
+      <div class="dim-item"><div class="dim-val">1 635–1 655 mm</div><div class="dim-label">Hauteur à vide</div></div>
+      <div class="dim-item"><div class="dim-val">5 (ou 7)</div><div class="dim-label">Nombre de places</div></div>
+    </div>
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Motorisation</th><th>Coffre (banquette)</th><th>Coffre (replié)</th><th>Poids ordre de marche</th><th>Remorquable (freiné)</th></tr></thead>
+    <tbody>
+      <tr><td>Hybrid 110/145ch — 5 places</td><td>457 L</td><td>1 600 L</td><td>1 388 kg</td><td>1 250 kg</td></tr>
+      <tr><td>Hybrid 110/145ch — 7 places</td><td>457 L</td><td>1 600 L</td><td>1 388 kg</td><td>1 050 kg</td></tr>
+      <tr><td>Electric 113ch — 44 kWh</td><td>451 L</td><td>1 600 L</td><td>1 573 kg</td><td>350 kg</td></tr>
+      <tr><td>Electric 113ch — 52 kWh</td><td>451 L</td><td>1 600 L</td><td>1 610 kg</td><td>350 kg</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:16px;padding:14px 18px;background:#FFFBE6;border-left:4px solid var(--opel-yellow);border-radius:var(--radius);font-size:13px;color:#5A4500;">
+    💡 <strong>Atout Frontera :</strong> Le plus grand coffre de sa catégorie en Hybrid (457 L banquette en place), disponible en version 7 places sur GS & Ultimate.
+  </div>
+</div>
+</div><!-- /frontera -->
+
+<!-- ═══════════════════════════════════════════════════════
+     GRANDLAND
+══════════════════════════════════════════════════════════ -->
+<div id="grandland">
+<div class="section-header" style="margin-top:2px;">
+  <div class="breadcrumb">Modèle 04</div>
+  <h2>Opel Grandland</h2>
+  <p class="tagline">SUV — Hybrid · Hybride Rechargeable · Electric</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('grandland','finitions')">Finitions & Équipements</button>
+  <button class="tab-btn" onclick="showTab('grandland','motorisations')">Motorisations & Tarifs</button>
+  <button class="tab-btn" onclick="showTab('grandland','dimensions')">Dimensions & Coffre</button>
+</div>
+
+<!-- GRANDLAND — FINITIONS -->
+<div id="grandland-finitions" class="tab-content active">
+  <div class="finition-grid">
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">1ère finition</div>
+          <h3>Edition</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 38 990 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>Confort</h4>
+          <ul class="eq-list">
+            <li>Sellerie mixte tissu — Noir & Gris</li>
+            <li>Sièges conducteur et passager ergonomiques, réglables sur 6 voies</li>
+            <li>Accoudoir central avant</li>
+            <li>Air conditionné automatique bi-zone</li>
+            <li>Volant TEP avec commandes intégrées</li>
+            <li>Entrée et démarrage sans clé</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design</h4>
+          <ul class="eq-list">
+            <li>Jantes alliage 19" Gris Anthra</li>
+            <li>Vizor 3D — Sigle arrière 3D illuminé — Signature Edge Light</li>
+            <li>Coques de rétroviseurs Noir</li>
+            <li>Décor intérieur Gris Litosphere — Décors extérieurs Gris Anthra</li>
+            <li>Electric & PHEV : lame inférieure av./ar. et arches de roues larges Noir Laqué</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Multimédia</h4>
+          <ul class="eq-list">
+            <li>Écran d'instrumentation digitale 10" + écran infotainment 10"</li>
+            <li>Apple CarPlay / Android Auto sans fil</li>
+            <li>6 haut-parleurs — 1 port USB-C à l'avant</li>
+            <li>Opel Connect (BTA) avec e-call / b-call</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Sécurité</h4>
+          <ul class="eq-list">
+            <li>Caméra de recul panoramique 180° avec aide au stationnement avant et arrière</li>
+            <li>Rétroviseurs rabattables électriquement</li>
+            <li>Pack Drive Assist + régulateur de vitesse adaptatif</li>
+            <li>Phares avant et arrière Eco Full LED</li>
+            <li>6 airbags — ESP — ISOFIX & Top Tether — frein de parking électrique</li>
+            <li>Electric & PHEV : technologie d'amortissement sélectif en fréquence</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">Finition pro</div>
+          <h3>Business</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 39 990 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à Edition</h4>
+          <ul class="eq-list">
+            <li>Peinture Blanc Arktis opaque gratuite (en plus de la couleur de série)</li>
+            <li>Écran infotainment 16" avec Navigation</li>
+            <li>Recharge smartphone par induction (15W)</li>
+            <li>Alerte de circulation transversale à l'arrière</li>
+            <li>Détection d'angles morts longue portée</li>
+            <li>Console centrale avec pixel box et accoudoir</li>
+            <li>Clean Cabin avec détecteur de qualité d'air</li>
+            <li>Caméra de recul panoramique 180° avec aide au stationnement avant et arrière</li>
+            <li>Kit anti-crevaison</li>
+            <li>Electric & PHEV : pompe à chaleur</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">2ème finition</div>
+          <h3>GS</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 43 290 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à Edition</h4>
+          <ul class="eq-list">
+            <li>Sellerie mixte tissu / TEP — Noir & Gris, sièges AGR chauffants réglables sur 10 voies</li>
+            <li>Appuis-tête avant réglables sur 4 voies — réglages lombaires pneumatiques</li>
+            <li>Poches arrière spécifiques smartphone — accoudoir central avant et arrière</li>
+            <li>Console centrale Pixel Box — Volant TEP chauffant</li>
+            <li>Miroirs de courtoisie éclairés LED</li>
+            <li>Hayon de coffre motorisé avec ouverture mains libres</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design GS</h4>
+          <ul class="eq-list">
+            <li>Jantes alliage 19" Diamanté</li>
+            <li>Vizor 3D & Logo illuminés — Éclairage d'ambiance personnalisable Edge Light</li>
+            <li>Peinture bi-ton toit et spoiler arrière Noir Karbon — vitres arrière surteintées</li>
+            <li>Décor intérieur Carbon Metal — Décors extérieurs Noir Laqué</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Multimédia & Sécurité GS</h4>
+          <ul class="eq-list">
+            <li>Intelli-Drive 2.0 : conduite semi-autonome (changement de voie semi-auto, positionnement voie)</li>
+            <li>Intelli-vision panoramique à 360° avec 4 caméras</li>
+            <li>Rétroviseur intérieur sans cadre "Frameless"</li>
+            <li>Siège passager avec fixations ISOFIX</li>
+            <li>Phares Matrix IntelliLux LED Pixel HD</li>
+            <li>Alerte de circulation transversale arrière</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">Finition sommitale</div>
+          <h3>Ultimate</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 45 090 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à GS</h4>
+          <ul class="eq-list">
+            <li>Pare-brise chauffant — vitres latérales avant feuilletées et acoustiques</li>
+            <li>Clean Cabin avec détecteur de qualité d'air</li>
+            <li>Affichage tête haute étendu — Système audio premium Focal® 10 haut-parleurs</li>
+            <li>Kit anti-crevaison</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design Ultimate</h4>
+          <ul class="eq-list">
+            <li>Jantes alliage 20" (sauf MHEV)</li>
+            <li>Toit ouvrant panoramique avec éclairage d'ambiance intégré</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Sur la version Ultimate AWD Electric</h4>
+          <ul class="eq-list">
+            <li>Sellerie premium en cuir Nappa perforé Noir — réglages électriques 10 voies + mémoire conducteur</li>
+            <li>Sièges avant ventilés, ergonomiques, certifiés AGR — sièges avant et arrière chauffants</li>
+            <li>Réglages lombaires et maintien latéral pneumatiques</li>
+            <li>Fonction massage sur 8 zones et 5 modes différents</li>
+            <li>Intelli-air avec détecteur de qualité d'air — décor intérieur Carbon Metal</li>
+            <li>Jantes alliage 20" Diamantées aéro cover (M14) + kit anti-crevaison</li>
+            <li>Pare-chocs couleur carrosserie — décors extérieurs Noir brillant et carbone</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GRANDLAND — MOTORISATIONS -->
+<div id="grandland-motorisations" class="tab-content">
+  <div class="moto-grid">
+    <div class="moto-card hybrid">
+      <div class="moto-label">Hybrid</div>
+      <div class="moto-name">1.2 Turbo Hybrid 145ch Automatique e-DCT6</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">Auto e-DCT6</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">7</span></li>
+        <li><span class="spec-label">CO₂ mixte</span><span class="spec-val">121–124 g/km</span></li>
+        <li><span class="spec-label">0–100 km/h</span><span class="spec-val">10,2 s</span></li>
+        <li><span class="spec-label">Vmax</span><span class="spec-val">202 km/h</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>38 990 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>43 290 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>45 090 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card hybrid">
+      <div class="moto-label">Hybride Rechargeable</div>
+      <div class="moto-name">Hybride Rechargeable 225ch — 1.6 Turbo 150ch + moteur électrique 92 kW</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">Auto e-DCT7</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">8</span></li>
+        <li><span class="spec-label">CO₂ mixte</span><span class="spec-val">54–57 g/km</span></li>
+        <li><span class="spec-label">Autonomie élec.</span><span class="spec-val">80–82 km</span></li>
+        <li><span class="spec-label">0–100 km/h</span><span class="spec-val">7,8 s</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>43 490 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>48 390 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>50 690 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card electric">
+      <div class="moto-label">Electric</div>
+      <div class="moto-name">Moteur Électrique 213ch — Batterie 73 kWh</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">7</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">0 g/km</span></li>
+        <li><span class="spec-label">Autonomie WLTP</span><span class="spec-val">508–521 km</span></li>
+        <li><span class="spec-label">Batterie utile</span><span class="spec-val">78 kWh</span></li>
+        <li><span class="spec-label">0–100 km/h</span><span class="spec-val">8,8 s</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>44 490 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>47 490 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>49 390 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card electric">
+      <div class="moto-label">Electric — Autonomie étendue</div>
+      <div class="moto-name">Moteur Électrique 230ch — Batterie 97 kWh</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">7</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">0 g/km</span></li>
+        <li><span class="spec-label">Autonomie WLTP</span><span class="spec-val">663–694 km</span></li>
+        <li><span class="spec-label">Batterie utile</span><span class="spec-val">104 kWh</span></li>
+        <li><span class="spec-label">0–100 km/h</span><span class="spec-val">6,1 s</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>46 590 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>51 190 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>53 790 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card electric">
+      <div class="moto-label">Electric — AWD Ultimate</div>
+      <div class="moto-name">Moteur Électrique 325ch AWD — Batterie 73 kWh</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">10</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">0 g/km</span></li>
+        <li><span class="spec-label">Autonomie WLTP</span><span class="spec-val">489 km</span></li>
+        <li><span class="spec-label">Batterie utile</span><span class="spec-val">78 kWh</span></li>
+        <li><span class="spec-label">0–100 km/h</span><span class="spec-val">—</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Ultimate AWD</span><strong>53 690 €</strong></div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:#888;margin-top:8px;">⚠ Prix batterie inclus : Hybrid +3 000 € TTC · Hybride Rechargeable +15 000 € TTC · Electric 73 kWh +23 400 € TTC · Electric 97 kWh +31 200 € TTC</p>
+
+  <div class="section-subtitle" style="margin-top:32px;">Finition Business (VP)</div>
+  <table class="data-table">
+    <thead><tr><th>Motorisation</th><th>HT</th><th>TTC</th></tr></thead>
+    <tbody>
+      <tr><td>Hybrid 145ch e-DCT6</td><td>33 325 €</td><td>39 990 €</td></tr>
+      <tr><td>Hybride Rechargeable 225ch e-DCT7</td><td>37 075 €</td><td>44 490 €</td></tr>
+      <tr><td>Electric 213ch — 73 kWh</td><td>38 158 €</td><td>45 790 €</td></tr>
+      <tr><td>Electric 230ch — 97 kWh</td><td>41 242 €</td><td>49 490 €</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:#888;margin-top:8px;">⚠ Business : Hybrid +3 000 € · Hybride Rechargeable +12 000 € · Electric 73 kWh +23 400 € · Electric 97 kWh +31 200 € (prix batterie inclus TTC)</p>
+</div>
+
+<!-- GRANDLAND — DIMENSIONS -->
+<div id="grandland-dimensions" class="tab-content">
+  <div class="dim-card">
+    <h4>Dimensions (toutes motorisations)</h4>
+    <div class="dim-grid">
+      <div class="dim-item"><div class="dim-val">4 650 mm</div><div class="dim-label">Longueur</div></div>
+      <div class="dim-item"><div class="dim-val">1 905 mm</div><div class="dim-label">Largeur (rétros rabattus)</div></div>
+      <div class="dim-item"><div class="dim-val">2 784–2 795 mm</div><div class="dim-label">Empattement</div></div>
+      <div class="dim-item"><div class="dim-val">1 665–1 667 mm</div><div class="dim-label">Hauteur à vide</div></div>
+      <div class="dim-item"><div class="dim-val">550 L</div><div class="dim-label">Coffre (banquette en place)</div></div>
+      <div class="dim-item"><div class="dim-val">1 645 L</div><div class="dim-label">Coffre (banquette repliée)</div></div>
+      <div class="dim-item"><div class="dim-val">5</div><div class="dim-label">Nombre de places</div></div>
+      <div class="dim-item"><div class="dim-val">11,44 m</div><div class="dim-label">Diamètre de braquage</div></div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Motorisation</th><th>Poids en ordre de marche</th><th>Total autorisé en charge</th><th>Poids tractable freiné (12%)</th></tr></thead>
+    <tbody>
+      <tr><td>Hybrid 145ch</td><td>1 675 kg</td><td>2 170 kg</td><td>1 100 kg</td></tr>
+      <tr><td>Hybride Rechargeable 225ch</td><td>1 945 kg</td><td>2 460 kg</td><td>1 500 kg</td></tr>
+      <tr><td>Electric 213ch — 73 kWh</td><td>2 207 kg</td><td>2 700 kg</td><td>1 200 kg</td></tr>
+      <tr><td>Electric 230ch — 97 kWh</td><td>2 255 kg</td><td>2 740 kg</td><td>1 150 kg</td></tr>
+      <tr><td>Electric 325ch AWD — 73 kWh</td><td>2 290 kg</td><td>2 750 kg</td><td>1 350 kg</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:16px;padding:14px 18px;background:#FFFBE6;border-left:4px solid var(--opel-yellow);border-radius:var(--radius);font-size:13px;color:#5A4500;">
+    💡 <strong>Garantie Spéciale Opel :</strong> Jusqu'à 8 ans / 160 000 km en suivant l'entretien chez un Réparateur Agréé Opel.
+  </div>
+</div>
+</div><!-- /grandland -->
+
+<!-- ═══════════════════════════════════════════════════════
+     MOKKA
+══════════════════════════════════════════════════════════ -->
+<div id="mokka">
+<div class="section-header" style="margin-top:2px;">
+  <div class="breadcrumb">Modèle 05</div>
+  <h2>Opel Mokka</h2>
+  <p class="tagline">SUV citadin — Essence · Hybrid · Electric · GSE</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('mokka','finitions')">Finitions & Équipements</button>
+  <button class="tab-btn" onclick="showTab('mokka','motorisations')">Motorisations & Tarifs</button>
+  <button class="tab-btn" onclick="showTab('mokka','dimensions')">Dimensions & Coffre</button>
+</div>
+
+<!-- MOKKA — FINITIONS -->
+<div id="mokka-finitions" class="tab-content active">
+  <div class="finition-grid">
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">1ère finition</div>
+          <h3>Edition</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 26 790 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>Confort</h4>
+          <ul class="eq-list">
+            <li>Climatisation automatique mono-zone</li>
+            <li>Sellerie mixte tissu Modene / TEP — Gris</li>
+            <li>Siège conducteur réglable sur 6 voies / passager 4 voies</li>
+            <li>Porte-gobelet avant — Volant en TEP</li>
+            <li>Rétroviseurs extérieurs réglables électriquement avec fonction dégivrante</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design</h4>
+          <ul class="eq-list">
+            <li>Jantes acier 16"</li>
+            <li>Calandre Opel Vizor avec contour Noir</li>
+            <li>Sabots de protection couleur carrosserie — protections latérales grainées</li>
+            <li>Ciel de pavillon Noir — décors planche de bord X-Grid et argenté</li>
+            <li>Toit de couleur carrosserie</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Multimédia</h4>
+          <ul class="eq-list">
+            <li>Combiné d'instrumentation numérique 10"</li>
+            <li>Écran tactile 10" couleur — Apple CarPlay / Android Auto sans fil</li>
+            <li>1 port USB-C à l'avant — Module Opel Connect</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Sécurité</h4>
+          <ul class="eq-list">
+            <li>Aide au stationnement arrière — frein de parking électrique</li>
+            <li>Phares avant Eco Full LED — phares arrière LED</li>
+            <li>Capteur de pluie — caméra de surveillance conducteur</li>
+            <li>Pack sécurité avancée : maintien voie, freinage urgence, anti-somnolence, régulateur</li>
+            <li>ESP — ABS — 6 airbags — ISOFIX</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">Finition pro</div>
+          <h3>Business</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 28 790 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à Edition</h4>
+          <ul class="eq-list">
+            <li>Peinture métallisée Blanc Arktis offerte</li>
+            <li>Navigation TomTom Europe — reconnaissance vocale naturelle</li>
+            <li>Recharge smartphone sans fil (15W)</li>
+            <li>Caméra de recul panoramique HD 180° avec aide stationnement avant/arrière</li>
+            <li>Kit anti-crevaison — entrée et démarrage sans clé — seconde clé télécommande</li>
+            <li>Rétroviseurs ext. chauffants, réglables et rabattables électriquement + alerte angle mort</li>
+            <li>Rétroviseur intérieur "Frameless" électrochromatique</li>
+            <li>Double plancher de coffre amovible — vitres arrière surteintées</li>
+            <li>Console centrale avec accoudoir + 2 ports USB passagers arrière</li>
+            <li>Electric : pompe à chaleur</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">2ème finition</div>
+          <h3>GS</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 29 090 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à Edition</h4>
+          <ul class="eq-list">
+            <li>Sellerie mixte tissu Focus / TEP Vegan — Noir, sièges réglables sur 6 voies</li>
+            <li>Climatisation automatique mono-zone — seconde clé à télécommande</li>
+            <li>Console avec accoudoir central avant — poches aumônières</li>
+            <li>Vitres arrière surteintées</li>
+            <li>Electric : démarrage sans clé avec bouton "START"</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design GS</h4>
+          <ul class="eq-list">
+            <li>Jantes alliage 17" Diamantés (Electric : alliage 18" Noir)</li>
+            <li>Protections latérales grainées et peintes en noir</li>
+            <li>Pédalier chromé (BVA) — Electric : pédalier alu</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Multimédia & Sécurité GS</h4>
+          <ul class="eq-list">
+            <li>1 port USB-C à l'avant + 2 ports USB-A à l'arrière (recharge)</li>
+            <li>Caméra de recul panoramique 130° — aide au stationnement avant et arrière</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">Finition sommitale</div>
+          <h3>Ultimate</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 31 390 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à GS</h4>
+          <ul class="eq-list">
+            <li>Régulateur de vitesse adaptatif avec maintien de voie, anti-somnolence et Stop&Go (AT)</li>
+            <li>Régulateur de vitesse adaptatif (MT) — entrée et démarrage sans clé</li>
+            <li>Double plancher de coffre amovible</li>
+            <li>Rétroviseurs ext. chauffants, réglables et rabattables</li>
+            <li>Rétroviseur intérieur sans cadre électrochromatique</li>
+            <li>Pare-soleil avec miroir de courtoisie LED — volant chauffant</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design & Multimédia Ultimate</h4>
+          <ul class="eq-list">
+            <li>Jantes alliage 18" Diamanté</li>
+            <li>Multimédia Avancé 10" avec Navigation Connectée et reconnaissance vocale naturelle</li>
+            <li>Recharge smartphone à induction</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Sécurité Ultimate</h4>
+          <ul class="eq-list">
+            <li>Caméra de recul panoramique HD 180° — aide au stationnement avant et arrière</li>
+            <li>Phares Matrix IntelliLux LED Pixel HD</li>
+            <li>Kit anti-crevaison</li>
+            <li>Electric 156ch disponible</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <div class="fin-header" onclick="toggleFin(this)">
+        <div>
+          <div class="finition-badge">Version sportive</div>
+          <h3>GSE</h3>
+          <div style="color:#888;font-size:12px;margin-top:4px;">À partir de 46 490 €</div>
+        </div>
+        <button class="fin-toggle">+</button>
+      </div>
+      <div class="fin-body">
+        <div class="eq-section">
+          <h4>En plus par rapport à GS</h4>
+          <ul class="eq-list">
+            <li>Entrée et démarrage sans clé — volant chauffant</li>
+            <li>Rétroviseurs ext. chauffants, réglables et rabattables électriquement avec alerte angle mort</li>
+            <li>Sièges Performance Alcantara — sièges conducteur & passager chauffants</li>
+            <li>Double plancher de coffre amovible — rétroviseur intérieur électrochromatique</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Design GSE</h4>
+          <ul class="eq-list">
+            <li>Phares adaptatifs Matrix LED (2x7 segments) avec assistant feux de route</li>
+            <li>Pare-chocs, couleurs et finitions sportives — volant et pédales Performance</li>
+            <li>Jantes bicolores 20"</li>
+          </ul>
+        </div>
+        <div class="eq-section">
+          <h4>Multimédia & Sécurité GSE</h4>
+          <ul class="eq-list">
+            <li>Navigation TomTom Europe — reconnaissance vocale naturelle</li>
+            <li>Recharge smartphone sans fil (15W)</li>
+            <li>Régulateur de vitesse adaptatif avec fonction Stop&Go</li>
+            <li>Aide au freinage d'urgence amélioré avec détection piétons et cyclistes</li>
+            <li>Aide active au maintien au centre de la voie</li>
+            <li>Système avancé d'assistance au stationnement</li>
+            <li>Freins Performance — châssis sport avec différentiel à glissement limité</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MOKKA — MOTORISATIONS -->
+<div id="mokka-motorisations" class="tab-content">
+  <div class="moto-grid">
+    <div class="moto-card essence">
+      <div class="moto-label">Essence</div>
+      <div class="moto-name">1.2 Turbo 136ch BVM6</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">Manuelle 6</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">7</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">127–129 g/km</span></li>
+        <li><span class="spec-label">Conso</span><span class="spec-val">5,6–5,7 l/100</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">8,9 s</span></li>
+        <li><span class="spec-label">Vmax</span><span class="spec-val">208 km/h</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>26 790 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>29 090 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>31 390 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card hybrid">
+      <div class="moto-label">Hybrid</div>
+      <div class="moto-name">1.2 Turbo Hybrid 145ch Automatique e-DCT6</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">Boîte</span><span class="spec-val">Auto e-DCT6</span></li>
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">7</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">108–110 g/km</span></li>
+        <li><span class="spec-label">Conso</span><span class="spec-val">4,8–4,9 l/100</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">8,2 s</span></li>
+        <li><span class="spec-label">Vmax</span><span class="spec-val">209 km/h</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>30 090 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>32 390 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>34 690 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card electric">
+      <div class="moto-label">Electric</div>
+      <div class="moto-name">Électrique 156ch Automatique</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">4</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">0 g/km</span></li>
+        <li><span class="spec-label">Autonomie WLTP</span><span class="spec-val">397–402 km</span></li>
+        <li><span class="spec-label">Batterie utile</span><span class="spec-val">51 kWh</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">9 s</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>Edition</span><strong>37 090 €</strong></div>
+        <div class="t-row"><span>GS</span><strong>39 090 €</strong></div>
+        <div class="t-row"><span>Ultimate</span><strong>41 390 €</strong></div>
+      </div>
+    </div>
+    <div class="moto-card electric">
+      <div class="moto-label">GSE — Electric</div>
+      <div class="moto-name">Électrique 280ch Automatique — 324 km d'autonomie</div>
+      <ul class="moto-specs">
+        <li><span class="spec-label">CV admin.</span><span class="spec-val">7</span></li>
+        <li><span class="spec-label">CO₂</span><span class="spec-val">0 g/km</span></li>
+        <li><span class="spec-label">Autonomie WLTP</span><span class="spec-val">324 km</span></li>
+        <li><span class="spec-label">Batterie utile</span><span class="spec-val">52,8 kWh</span></li>
+        <li><span class="spec-label">0–100</span><span class="spec-val">5,9 s</span></li>
+      </ul>
+      <div class="moto-tarifs">
+        <div class="t-row"><span>GSE</span><strong>46 490 €</strong></div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:#888;margin-top:8px;">⚠ Prix batterie inclus : Hybrid +3 000 € TTC · Electric +16 200 € TTC</p>
+
+  <div class="section-subtitle" style="margin-top:32px;">Finition Business (VP)</div>
+  <table class="data-table">
+    <thead><tr><th>Motorisation</th><th>HT</th><th>TTC</th></tr></thead>
+    <tbody>
+      <tr><td>1.2 Turbo 136ch BVM6</td><td>23 992 €</td><td>28 790 €</td></tr>
+      <tr><td>Hybrid 145ch e-DCT6</td><td>26 825 €</td><td>32 190 €</td></tr>
+      <tr><td>Electric 156ch</td><td>32 242 €</td><td>38 690 €</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- MOKKA — DIMENSIONS -->
+<div id="mokka-dimensions" class="tab-content">
+  <div class="dim-card">
+    <h4>Dimensions (toutes motorisations)</h4>
+    <div class="dim-grid">
+      <div class="dim-item"><div class="dim-val">4 150 mm</div><div class="dim-label">Longueur</div></div>
+      <div class="dim-item"><div class="dim-val">1 987 mm</div><div class="dim-label">Largeur (avec rétroviseurs)</div></div>
+      <div class="dim-item"><div class="dim-val">2 557 mm</div><div class="dim-label">Empattement</div></div>
+      <div class="dim-item"><div class="dim-val">1 535 mm</div><div class="dim-label">Hauteur à vide</div></div>
+      <div class="dim-item"><div class="dim-val">350 L</div><div class="dim-label">Coffre (banquette en place)</div></div>
+      <div class="dim-item"><div class="dim-val">5</div><div class="dim-label">Nombre de places</div></div>
+      <div class="dim-item"><div class="dim-val">10,06 m</div><div class="dim-label">Diamètre de braquage</div></div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Motorisation</th><th>Coffre (replié)</th><th>Poids ordre de marche</th><th>Total autorisé en charge</th><th>Charge utile</th><th>Remorquable (freiné)</th></tr></thead>
+    <tbody>
+      <tr><td>1.2 Turbo 136ch</td><td>1 105 L</td><td>1 294 kg</td><td>1 690 kg</td><td>396 kg</td><td>1 200 kg</td></tr>
+      <tr><td>Hybrid 145ch</td><td>1 105 L</td><td>1 362 kg</td><td>1 750 kg</td><td>388 kg</td><td>1 200 kg</td></tr>
+      <tr><td>Electric 156ch</td><td>1 060 L</td><td>1 615 kg</td><td>2 015 kg</td><td>400 kg</td><td>—</td></tr>
+      <tr><td>Electric 280ch (GSE)</td><td>1 060 L</td><td>1 672 kg</td><td>2 015 kg</td><td>400 kg</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:16px;padding:14px 18px;background:#FFFBE6;border-left:4px solid var(--opel-yellow);border-radius:var(--radius);font-size:13px;color:#5A4500;">
+    💡 <strong>Atout Mokka :</strong> La version GSE (280ch) offre une accélération 0–100 km/h en 5,9 s, la plus sportive de la gamme Mokka.
+  </div>
+</div>
+</div><!-- /mokka -->
+
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <span>Opel France</span> · Tarifs au 1er juillet 2026 · Document confidentiel réservé à la force de vente<br>
+  <span style="color:#444;font-size:11px;margin-top:6px;display:block;">Les prix indiqués sont TTC clés en mains maxima conseillés. Prix et spécifications susceptibles de modification sans préavis.</span>
+</footer>
+
+<script>
+  function showTab(model, tab) {
+    document.querySelectorAll('#' + model + ' .tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('#' + model + ' .tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(model + '-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleFin(header) {
+    const body = header.nextElementSibling;
+    const btn = header.querySelector('.fin-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    btn.classList.toggle('open', !isOpen);
+  }
+</script>
+</body>
+</html>
